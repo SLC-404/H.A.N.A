@@ -1,7 +1,7 @@
 // HANA: funciona sin internet.
 // Cuando subas una versión nueva de index.html, cambia este número (v2 → v3) para que el iPhone la descargue.
-const CACHE = 'hana-v4';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png', './icons/splash-1179x2556.png'];
+const CACHE = 'hana-v6';
+const FILES = ['./', './index.html', './manifest.webmanifest', './proyectos.js', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png', './icons/splash-1179x2556.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
