@@ -1323,6 +1323,7 @@ const HABITS = [
   {id:'gracias',t:'Dar gracias a Dios',h:'06:00'},
   {id:'oracion',t:'Leer libro de oración',h:'06:05'},
   {id:'cama',t:'Tender cama',h:'06:05'},
+  {id:'meditar_am',t:'Meditar',h:'06:10'},
   {sport:'am',t:'Calentamiento y básquet',h:'06:20'},
   {id:'desayunar',t:'Desayunar',h:'09:00'},
   {id:'trabajo_am',t:'Trabajo',h:'10:00'},
@@ -1339,11 +1340,14 @@ const HABITS = [
 ];
 const HAB_SAT = [
   {id:'levantarte',t:'Levantarte',h:'06:00'},
-  {sport:'sab',t:'Medidas en ayunas (antes de desayunar)',h:'06:05'},
-  {id:'desayunar',t:'Desayunar',h:'06:20'},
+  {id:'gracias',t:'Dar gracias a Dios',h:'06:00'},
+  {id:'oracion',t:'Leer libro de oración',h:'06:05'},
+  {id:'cama',t:'Tender cama',h:'06:05'},
+  {id:'meditar_am',t:'Meditar',h:'06:10'},
+  {sport:'sab',t:'Medidas en ayunas (antes de desayunar)',h:'06:25'},
+  {id:'desayunar',t:'Desayunar',h:'06:35'},
   {id:'limpiar_cuarto',t:'Limpiar cuarto',h:'07:00'},
   {id:'limpiar_perrito',t:'Limpiar lugar de Cookies',h:'08:00'},
-  {id:'meditar_pm',t:'Meditar · 10 min',h:'09:00'},
   {sport:'pm',t:'Equilibrio y día de pierna',h:'10:00'}
 ];
 /* Hasta el 23-dic-2026 regían estas listas: los días ya registrados se calculan con ellas */
@@ -1376,7 +1380,11 @@ const OLD_HAB_SAT = [
   {id:'estudio',t:'Estudio (maestría)',h:'09:30'}
 ];
 const HAB_SUN = [
-  {id:'ayuno_dios',t:'Ayuno y acercamiento con Dios (ayuno hasta las 12)',h:'06:00'},
+  {id:'gracias',t:'Dar gracias a Dios',h:'06:00'},
+  {id:'oracion',t:'Leer libro de oración',h:'06:05'},
+  {id:'cama',t:'Tender cama',h:'06:05'},
+  {id:'meditar_am',t:'Meditar',h:'06:10'},
+  {id:'ayuno_dios',t:'Ayuno y acercamiento con Dios (ayuno hasta las 12)',h:'06:25'},
   {id:'leer',t:'Leer · 50 min',h:'07:30'},
   {id:'estudio',t:'Estudio (maestría)',h:'08:30'}
 ];
@@ -1769,7 +1777,7 @@ function renderMetricStats(){
   const cards = Object.entries(HMETRIC).filter(([id]) => ALL_TASKS.some(t=>t.id===id)).map(([id, m]) => {
     const tot = weeks.map(w => sumWeek(id, w)), max = Math.max(1, ...tot), cur = tot[7], prev = tot[6];
     const all = Object.values(DB.habits).reduce((a,h) => a + (+(h[metricKey(id)])||0), 0);
-    const name = ({meditar_am:'Meditar (mañana)', meditar_pm:'Meditar'})[id] || (ALL_TASKS.find(t=>t.id===id)||{}).t || id;
+    const name = ({meditar_am:'Meditar (mañana)', meditar_pm:'Meditar (noche)'})[id] || (ALL_TASKS.find(t=>t.id===id)||{}).t || id;
     const bars = tot.map((v,i) => `<rect x="${i*14}" y="${40 - v/max*38}" width="10" height="${Math.max(1, v/max*38)}" rx="2" fill="${i===7?'#1f9d55':'currentColor'}" opacity="${i===7?1:.35}"><title>Semana del ${fmt(weeks[i])}: ${v} ${m.u}</title></rect>`).join('');
     const diff = cur - prev, arrow = !prev && !cur ? '' : diff>0 ? `<span style="color:#1f9d55">▲ ${+diff.toFixed(1)}</span>` : diff<0 ? `<span style="color:#dc2626">▼ ${+(-diff).toFixed(1)}</span>` : '=';
     return `<div class="card rounded-xl p-3"><div class="font-bold text-sm">${esc(name)}</div><div class="jersey text-[28px] leading-tight">${+cur.toFixed(1)} <span class="text-sm mute" style="font-family:system-ui,-apple-system,sans-serif">${esc(m.u)} esta semana</span></div><div class="text-xs mute">vs semana pasada ${arrow} · total ${+all.toFixed(1)}</div><svg viewBox="0 0 110 42" class="w-full mt-2" style="height:42px;color:var(--mute)" role="img" aria-label="${esc(name)}: ${esc(m.u)} por semana, últimas 8 semanas">${bars}</svg></div>`;
