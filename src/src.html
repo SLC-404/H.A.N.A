@@ -140,7 +140,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
     <h2 class="jersey text-[32px]">Revisión de la semana</h2>
     <div class="note mt-2"><strong>Cómo medirte:</strong> el sábado al despertar, <strong>en ayunas</strong>, después de ir al baño y antes de tomar agua o desayunar. Misma báscula, misma cinta y mismo lugar del cuerpo cada semana.</div>
     <div id="weekSummary" class="mt-4 p-4 rounded-xl" style="background:var(--soft)"></div>
-    <h3 class="font-bold mt-5">Medidas en ayunas</h3>
+    <h3 class="font-bold mt-5">Medidas de tu cuerpo en ayunas</h3>
     <div class="grid gap-4 mt-2 sm:grid-cols-2 lg:grid-cols-3">
       <label class="grid gap-1"><span class="text-sm mute">Peso corporal (kg)</span><input type="number" inputmode="decimal" step="0.1" id="w_peso" placeholder="Ej. 72.5"></label>
       <label class="grid gap-1"><span class="text-sm mute">Cintura, a la altura del ombligo (cm)</span><input type="number" inputmode="decimal" step="0.5" id="w_cintura" placeholder="Ej. 82"></label>
@@ -803,7 +803,7 @@ const DAYS = [
   {n:'Viernes',s:'Vie',amT:'Ruta de conos + entrada',pmT:'Abdomen y brazos',
    am:AM_LMV,
    pm:['cal','abd','bic1','bic2','tri']},
-  {n:'Sábado',s:'Sáb',amT:'Equilibrio para básquet',pmT:'Día de pierna',tip:'Ya desayunaste a las 6:20, así que llegas con energía. Medidas en ayunas antes del desayuno.',amTag:'Sábado · Equilibrio',pmTag:'Sábado · Pierna en casa',amTime:'10:00 am',pmTime:'10:15 am',
+  {n:'Sábado',s:'Sáb',amT:'Equilibrio para básquet',pmT:'Día de pierna',tip:'Entrenas en ayunas: toma agua antes y durante. Si te mareas o te sientes débil, para y desayuna. Al terminar, desayuna con proteína.',amTag:'Sábado · Equilibrio (en ayunas)',pmTag:'Sábado · Pierna en casa',amTime:'6:35 am',pmTime:'6:50 am',
    am:['eq'],
    pm:['cal','pA','bulg','fem','band','tib']},
   {n:'Domingo',s:'Dom',rest:true}
@@ -1344,11 +1344,11 @@ const HAB_SAT = [
   {id:'oracion',t:'Leer libro de oración',h:'06:05'},
   {id:'cama',t:'Tender cama',h:'06:05'},
   {id:'meditar_am',t:'Meditar',h:'06:10'},
-  {sport:'sab',t:'Medidas en ayunas (antes de desayunar)',h:'06:25'},
-  {id:'desayunar',t:'Desayunar',h:'06:35'},
-  {id:'limpiar_cuarto',t:'Limpiar cuarto',h:'07:00'},
-  {id:'limpiar_perrito',t:'Limpiar lugar de Cookies',h:'08:00'},
-  {sport:'pm',t:'Equilibrio y día de pierna',h:'10:00'}
+  {sport:'sab',t:'Tomar medidas de mi cuerpo en ayunas (peso, cintura, brazo…)',h:'06:25'},
+  {sport:'pm',t:'Equilibrio y día de pierna (en ayunas)',h:'06:35'},
+  {id:'desayunar',t:'Desayunar',h:'08:15'},
+  {id:'limpiar_cuarto',t:'Limpiar cuarto',h:'09:00'},
+  {id:'limpiar_perrito',t:'Limpiar lugar de Cookies',h:'10:00'}
 ];
 /* Hasta el 23-dic-2026 regían estas listas: los días ya registrados se calculan con ellas */
 const OLD_HABITS = [
@@ -1384,7 +1384,7 @@ const HAB_SUN = [
   {id:'oracion',t:'Leer libro de oración',h:'06:05'},
   {id:'cama',t:'Tender cama',h:'06:05'},
   {id:'meditar_am',t:'Meditar',h:'06:10'},
-  {id:'ayuno_dios',t:'Ayuno y acercamiento con Dios (ayuno hasta las 12)',h:'06:25'},
+  {id:'ayuno_dios',t:'Meditación y oración con Dios · 1 hora (en ayuno hasta las 12)',h:'06:25'},
   {id:'leer',t:'Leer · 50 min',h:'07:30'},
   {id:'estudio',t:'Estudio (maestría)',h:'08:30'}
 ];
