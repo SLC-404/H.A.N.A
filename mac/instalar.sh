@@ -17,6 +17,14 @@ UIDN="$(id -u)"
 say(){ [[ $SILENCIOSO == 1 ]] || echo "$@"; }
 
 [[ "$(uname)" == "Darwin" ]] || { echo "Este instalador es para macOS."; exit 1; }
+case "$REPO/" in
+  "$HOME/Documents/"*|"$HOME/Desktop/"*|"$HOME/Downloads/"*|"$HOME/Library/Mobile Documents/"*)
+    echo "⚠️  El repo está en $REPO"
+    echo "   macOS no deja que el servidor en segundo plano lea Documentos, Escritorio, Descargas ni iCloud."
+    echo "   Clónalo en ~/HANA/app e instala desde ahí:"
+    echo "   mkdir -p ~/HANA && git clone https://github.com/SLC-404/H.A.N.A.git ~/HANA/app && bash ~/HANA/app/mac/instalar.sh"
+    exit 1;;
+esac
 if ! "$PY" -c 'import sqlite3, json; sqlite3.connect(":memory:").execute("select json(1)")' >/dev/null 2>&1; then
   echo "Falta Python 3 con SQLite. Instala las herramientas de Apple con:  xcode-select --install"; exit 1
 fi
