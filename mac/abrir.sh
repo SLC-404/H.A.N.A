@@ -8,10 +8,17 @@ echo "[$(date '+%F %T')] abrir"
 
 # 1) Actualizaciones (si no hay internet, sigue con lo que hay)
 if [[ -d "$REPO/.git" ]]; then
+  # El instalador da permiso de ejecución a los scripts: que Git no lo cuente como cambio local.
+  git -C "$REPO" config core.fileMode false 2>/dev/null
   ANTES="$(git -C "$REPO" rev-parse HEAD 2>/dev/null)"
   if GIT_HTTP_LOW_SPEED_LIMIT=1000 GIT_HTTP_LOW_SPEED_TIME=8 GIT_TERMINAL_PROMPT=0 \
      git -C "$REPO" fetch --quiet origin main 2>/dev/null; then
-    git -C "$REPO" merge --ff-only --quiet origin/main 2>/dev/null || echo "No se pudo actualizar (¿cambios locales en el repo?)"
+    if ! git -C "$REPO" merge --ff-only --quiet origin/main 2>/dev/null; then
+      # El repo es sólo código (tus datos viven en ~/HANA/datos): se descartan cambios locales y se reintenta.
+      echo "Cambios locales en el repo: los descarto y actualizo"
+      git -C "$REPO" checkout -- . 2>/dev/null
+      git -C "$REPO" merge --ff-only --quiet origin/main 2>/dev/null || echo "No se pudo actualizar"
+    fi
   fi
   DESPUES="$(git -C "$REPO" rev-parse HEAD 2>/dev/null)"
   if [[ -n "$ANTES" && "$ANTES" != "$DESPUES" ]]; then

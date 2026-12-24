@@ -31,6 +31,7 @@ fi
 
 say "→ Carpetas de datos en $DATOS"
 mkdir -p "$DATOS/respaldos" "$LOGS" "$LA"
+git -C "$REPO" config core.fileMode false 2>/dev/null || true
 chmod +x "$REPO/mac/"*.sh
 
 say "→ Servidor local (arranca solo)"

@@ -838,7 +838,26 @@ const OLD_DAYS = [
   {n:'Domingo',s:'Dom',rest:true}
 ];
 const CAMBIO_LMV = '2026-12-24';
-function dayDef(di, fecha){ return fecha && fecha < CAMBIO_LMV ? OLD_DAYS[di] : DAYS[di]; }
+/* El miércoles 23-dic ya se hizo con la ruta nueva: ese día usa la rutina nueva */
+function dayDef(di, fecha){ const corte = di === 2 ? '2026-12-23' : CAMBIO_LMV; return fecha && fecha < corte ? OLD_DAYS[di] : DAYS[di]; }
+/* Si el 23-dic se capturó con la rutina vieja del miércoles, se acomoda a la nueva (una sola vez) */
+function migrarMie23(){
+  const l = DB.logs && DB.logs['2026-12-23']; if (!l || l.migrLMV) return;
+  const r = l.reps || {}, m = l.made || {}, nr = {}, nm = {};
+  // vieja: am0 pies, am1 calentamiento, am2 tiros libres, am3 media distancia, am4 30 entradas
+  // nueva: am0 pies, am1 calentamiento, am2 ruta de conos + entrada
+  Object.entries(r).forEach(([k,v]) => { const [sid,i] = k.split(':');
+    if (sid==='am0' || sid==='am1' || sid.startsWith('pm')) nr[k] = v;
+    else if (sid==='am4') nr['am2:0'] = (+nr['am2:0']||0) + (+v||0); });
+  Object.entries(m).forEach(([k,v]) => { if (!/^am[234]:/.test(k)) nm[k] = v; });
+  const notas = [];
+  if (r['am2:0'] != null) notas.push(`Tiros libres: ${r['am2:0']}${m['am2:0']!=null?` (entraron ${m['am2:0']})`:''}`);
+  if (r['am3:0'] != null) notas.push(`Media distancia: ${r['am3:0']}${m['am3:0']!=null?` (entraron ${m['am3:0']})`:''}`);
+  const hechos = (l.hechos||[]).filter(h => !/^am[234]$/.test(h)); if ((l.hechos||[]).includes('am4')) hechos.push('am2');
+  l.reps = nr; l.made = nm; l.hechos = hechos;
+  if (notas.length) l.notas = [l.notas, 'Capturado con la rutina anterior: ' + notas.join(' · ')].filter(Boolean).join('\n');
+  l.migrLMV = true; save();
+}
 const stepOf = x => typeof x === 'string' ? Object.assign({k:x}, V[x]) : x;
 
 const COURT = (() => {
@@ -1818,7 +1837,7 @@ function renderStreaks(){
   const h = streakOf(habitActive, ()=>false, [...Object.keys(DB.habits), ...Object.values(pState().st).map(v=>v&&v.f).filter(Boolean)]);
   paintStreak('hStreak', h, {label:'Rutina diaria'});
 }
-function renderAll(){ renderHeader(); renderDay(); renderLogForm(); renderWeekForm(); route(); renderStreaks(); }
+function renderAll(){ try { migrarMie23(); } catch(e) {} renderHeader(); renderDay(); renderLogForm(); renderWeekForm(); route(); renderStreaks(); }
 
 /* ========== Eventos ========== */
 $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; st.day = +b.dataset.d; if (location.hash==='#stats') location.hash='#rutina'; renderAll(); });
