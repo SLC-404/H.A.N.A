@@ -1344,7 +1344,6 @@ const HAB_SAT = [
   {id:'limpiar_cuarto',t:'Limpiar cuarto',h:'07:00'},
   {id:'limpiar_perrito',t:'Limpiar lugar de Cookies',h:'08:00'},
   {id:'meditar_pm',t:'Meditar · 10 min',h:'09:00'},
-  {id:'leer',t:'Leer · 50 min',h:'09:10'},
   {sport:'pm',t:'Equilibrio y día de pierna',h:'10:00'}
 ];
 /* Hasta el 23-dic-2026 regían estas listas: los días ya registrados se calculan con ellas */
@@ -1377,8 +1376,9 @@ const OLD_HAB_SAT = [
   {id:'estudio',t:'Estudio (maestría)',h:'09:30'}
 ];
 const HAB_SUN = [
-  {id:'ayuno_dios',t:'Ayuno y acercamiento con Dios (hasta las 12)',h:'06:00'},
-  {id:'estudio',t:'Día de estudio (maestría)',h:'12:00'}
+  {id:'ayuno_dios',t:'Ayuno y acercamiento con Dios (ayuno hasta las 12)',h:'06:00'},
+  {id:'leer',t:'Leer · 50 min',h:'07:30'},
+  {id:'estudio',t:'Estudio (maestría)',h:'08:30'}
 ];
 const habitsFor = date => { const w = parse(date).getDay(), old = date < '2026-12-24'; return w===6 ? (old ? OLD_HAB_SAT : HAB_SAT) : w===0 ? HAB_SUN : (old ? OLD_HABITS : HABITS); };
 const tasksFor = date => habitsFor(date).filter(x=>x.id);
