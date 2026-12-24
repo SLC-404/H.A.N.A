@@ -781,7 +781,35 @@ const V = {
 };
 const S = (t,m,h,x) => ({t,m,h,x});
 const WARM = S('Calienta rodillas y tobillos',5,'Trote suave, rodillas arriba, círculos de tobillo.',[X('Trote en el lugar','march','Brazos y piernas sueltos.','2 min · ≈150 pasos'),X('Rodillas arriba','highknees','Ritmo suave, aumenta poco a poco.','3 × 20 s · ≈60 rodillas')]);
+/* Lunes, miércoles y viernes: misma rutina de básquet (martes drills, jueves tiro) */
+const AM_LMV = ['pies',WARM,S('Ruta de 6 conos + entrada',45,'Como en juego: trote, impulso, cambios entre piernas en cada cono y remata con entrada. Alterna la mano en cada vuelta.',[X('Ruta de conos que termina en entrada','routelayup','Cada vuelta cuenta: conos con cambios + entrada al final.')])];
 const DAYS = [
+  {n:'Lunes',s:'Lun',amT:'Ruta de conos + entrada',pmT:'Abdomen y brazos',
+   am:AM_LMV,
+   pm:['cal','abd','bic1','tri']},
+  {n:'Martes',s:'Mar',amT:'Manejo de balón',pmT:'Pecho y hombro',
+   am:['pies',WARM,'h5','hc1','h3c','hio'],
+   pm:['cal','pecho','homb','bar','abdB']},
+  {n:'Miércoles',s:'Mié',amT:'Ruta de conos + entrada',pmT:'Brazos, abdomen bajo y tibial',
+   am:AM_LMV,
+   pm:['cal','bic2','ante','abdB','tib']},
+  {n:'Jueves',s:'Jue',amT:'Día de tiro: 4 distancias',pmT:'Espalda y trapecio',tip:'Puro tiro, de cerca a lejos. Misma mecánica en todos: pies firmes, codo debajo del balón y suelta arriba.',
+   am:['pies',WARM,
+     Object.assign(S('Bajo el aro',12,'A 1 metro de la canasta: lado derecho, frente y lado izquierdo. En los lados usa el tablero.',[Object.assign(X('Tiro bajo el aro','shotclose','Balón arriba, toque suave. Alterna derecha e izquierda. Meta mediana: 70%.'),{goal:.7})]),{court:'zones',how2:'Zona <b>1</b>. Meta mediana: <b>70 de 100</b>. Al terminar pon cuántos tiraste y cuántos <b>entraron</b>.'}),
+     Object.assign(S('Alejándote un poco',13,'A unos 3 metros, en 5 lugares alrededor de la pintura: 10 tiros en cada uno.',[Object.assign(X('Tiro corto','shotshort','Recibes, frenas con los dos pies y tiras. Meta mediana: 50%.'),{goal:.5})]),{court:'zones',how2:'Zona <b>2</b>. Meta mediana: <b>25 de 50</b>.'}),
+     Object.assign(S('Más lejos',12,'A unos 5 metros (media distancia larga), en 5 lugares: 6 tiros en cada uno.',[Object.assign(X('Media distancia larga','shotlong','Usa más las piernas, no el brazo. Meta mediana: 40%.'),{goal:.4})]),{court:'zones',how2:'Zona <b>3</b>. Meta mediana: <b>12 de 30</b>.'}),
+     Object.assign(S('Triples',14,'Detrás de la línea de 3: esquina, ala y frente de cada lado. 5 o 6 tiros por lugar.',[Object.assign(X('Tiro de 3','shot3','Pies detrás de la línea, impulso desde abajo. Meta mediana: 30%.'),{goal:.3})]),{court:'zones',how2:'Zona <b>4</b>. Meta mediana: <b>9 de 30</b>. Si entran 12 o más (40%), ya vas arriba del promedio.'})],
+   pm:['cal','espL','espC','trap']},
+  {n:'Viernes',s:'Vie',amT:'Ruta de conos + entrada',pmT:'Abdomen y brazos',
+   am:AM_LMV,
+   pm:['cal','abd','bic1','bic2','tri']},
+  {n:'Sábado',s:'Sáb',amT:'Equilibrio para básquet',pmT:'Día de pierna',tip:'Ya desayunaste a las 6:20, así que llegas con energía. Medidas en ayunas antes del desayuno.',amTag:'Sábado · Equilibrio',pmTag:'Sábado · Pierna en casa',amTime:'10:00 am',pmTime:'10:15 am',
+   am:['eq'],
+   pm:['cal','pA','bulg','fem','band','tib']},
+  {n:'Domingo',s:'Dom',rest:true}
+];
+/* Rutina vigente hasta el 23-dic-2026: los días ya registrados conservan sus ejercicios */
+const OLD_DAYS = [
   {n:'Lunes',s:'Lun',amT:'Ruta de conos + entrada',pmT:'Abdomen, Pierna B y brazos',
    am:['pies',WARM,'eq',S('Ruta de 6 conos + entrada',45,'Como en juego: trote, impulso, cambios entre piernas en cada cono y remata con entrada. Alterna la mano en cada vuelta.',[X('Ruta de conos que termina en entrada','routelayup','Cada vuelta cuenta: conos con cambios + entrada al final.')])],
    pm:['cal','abd','abdB','fem','band','tib','bic1','bic2','tri','ante']},
@@ -809,6 +837,8 @@ const DAYS = [
   {n:'Sábado',s:'Sáb',rest:true},
   {n:'Domingo',s:'Dom',rest:true}
 ];
+const CAMBIO_LMV = '2026-12-24';
+function dayDef(di, fecha){ return fecha && fecha < CAMBIO_LMV ? OLD_DAYS[di] : DAYS[di]; }
 const stepOf = x => typeof x === 'string' ? Object.assign({k:x}, V[x]) : x;
 
 const COURT = (() => {
@@ -892,7 +922,7 @@ function stepHTML(x, id, n, done){
   </li>`;
 }
 function renderDay(){
-  const d = DAYS[st.day], date = addDays(st.week, st.day);
+  const date = addDays(st.week, st.day), d = dayDef(st.day, ymd(date));
   $('dayTitle').textContent = d.n;
   $('dayDate').textContent = fmt(date) + (ymd(date)===ymd(new Date()) ? ' · hoy' : '');
   const hechos = (logFor(st.day)?.hechos) || [];
@@ -902,18 +932,18 @@ function renderDay(){
     const mins = arr => arr.reduce((a,x)=>a+stepOf(x).m,0);
     $('dayList').innerHTML = `
       <section class="pw am">
-        <div class="pbanner"><span class="picon">☀️</span><div><div class="ptag">Mañana · Cancha</div><div class="jersey ptitle">🏀 ${esc(d.amT)}</div></div><div class="ptime">6:30 am<br><span>~${mins(d.am)} min</span></div></div>
+        <div class="pbanner"><span class="picon">☀️</span><div><div class="ptag">${esc(d.amTag||'Mañana · Cancha')}</div><div class="jersey ptitle">${d.amTag?'⚖️':'🏀'} ${esc(d.amT)}</div></div><div class="ptime">${esc(d.amTime||'6:30 am')}<br><span>~${mins(d.am)} min</span></div></div>
         ${d.tip?`<div class="note mt-3">${esc(d.tip)}</div>`:''}
         <ol>${d.am.map((x,i)=>stepHTML(x,'am'+i,i+1,hechos.includes('am'+i))).join('')}</ol>
       </section>
-      <div class="pdiv" aria-hidden="true"><span>Descanso del día · regresa a las 6:30 pm</span></div>
+      <div class="pdiv" aria-hidden="true"><span>${st.day === 5 ? 'Sigue directo con la pierna' : 'Descanso del día · regresa a las 6:30 pm'}</span></div>
       <section class="pw pm">
-        <div class="pbanner"><span class="picon">🌙</span><div><div class="ptag">Tarde · Pesas en casa</div><div class="jersey ptitle">🏋️ ${esc(d.pmT)}</div></div><div class="ptime">6:30 pm<br><span>~${mins(d.pm)} min</span></div></div>
+        <div class="pbanner"><span class="picon">🌙</span><div><div class="ptag">${esc(d.pmTag||'Tarde · Pesas en casa')}</div><div class="jersey ptitle">${d.pmTag?'🦵':'🏋️'} ${esc(d.pmT)}</div></div><div class="ptime">${esc(d.pmTime||'6:30 pm')}<br><span>~${mins(d.pm)} min</span></div></div>
         <ol>${d.pm.map((x,i)=>stepHTML(x,'pm'+i,i+1,hechos.includes('pm'+i))).join('')}</ol>
       </section>`;
   }
   $('logForm').classList.toggle('hidden', !!d.rest);
-  $('weekForm').classList.toggle('hidden', !d.rest);
+  $('weekForm').classList.toggle('hidden', !(d.rest || st.day === 5));
   watchFigs();
 }
 
@@ -1049,8 +1079,8 @@ function renderHeader(){
   const isNow = ymd(st.week) === ymd(monday(new Date()));
   $('weekLabel').textContent = isNow ? 'Esta semana' : 'Semana del ' + fmt(st.week);
   $('weekSub').textContent = fmt(st.week) + ' – ' + fmt(addDays(st.week,6));
-  let done = 0; for (let i=0;i<5;i++){ const l = logFor(i); if (l?.cancha) done++; if (l?.pesas) done++; }
-  $('weekScore').textContent = done + '/10';
+  let done = 0; for (let i=0;i<6;i++){ const l = logFor(i); if (l?.cancha) done++; if (l?.pesas) done++; }
+  $('weekScore').textContent = done + '/12';
   $('tabs').innerHTML = DAYS.map((d,i) => { const l = logFor(i); return `<button class="tab ${l&&(l.cancha||l.pesas)?'done':''}" role="tab" aria-selected="${i===st.day}" data-d="${i}">${d.s}</button>`; }).join('');
 }
 
@@ -1068,7 +1098,7 @@ function renderScales(){
   $('alertBox').classList.toggle('hidden', !((st.scales.espinillas??0)>=4 || (st.scales.hombro??0)>=4));
 }
 function autoInfo(){
-  const d = DAYS[st.day], l = logFor(st.day) || {}, reps = l.reps || {};
+  const d = dayDef(st.day, dateFor(st.day)), l = logFor(st.day) || {}, reps = l.reps || {};
   let ent = 0, ft = null, bsk = 0;
   (d.am||[]).forEach((x,si)=>{ (stepOf(x).x||[]).forEach((e,i)=>{ const v = reps['am'+si+':'+i]; if (v==null) return; bsk += +v; if (e.a==='layup'||e.a==='routelayup') ent += +v; if (e.a==='freethrow') ft = (ft||0) + +v; }); });
   return {l, ent, ft, bsk, legA: (d.pm||[]).includes('pA'), hasFT: (d.am||[]).some(x=>(stepOf(x).x||[]).some(e=>e.a==='freethrow'))};
@@ -1112,7 +1142,7 @@ function weekAgg(wk){
     energia: avg(vals('energia').map(Number)),
     espin: avg(vals('espinillas').map(Number)),
     hombro: avg(vals('hombro').map(Number)),
-    ...(() => { let tot = 0, n = 0, ok = 0; ls.forEach(l => { const di = (parse(l.fecha).getDay()+6)%7, d = DAYS[di]; Object.entries(l.reps||{}).forEach(([k,v]) => { tot += +v||0; n++; const [sid,i] = k.split(':'); const step = d && d.am && stepOf(d.am[+sid.slice(2)]); const ex = step && step.x && step.x[+i]; if (ex && v >= levelOf(ex).min) ok++; }); }); return {reps: tot, repN: n, repOk: ok}; })()
+    ...(() => { let tot = 0, n = 0, ok = 0; ls.forEach(l => { const di = (parse(l.fecha).getDay()+6)%7, d = dayDef(di, l.fecha); Object.entries(l.reps||{}).forEach(([k,v]) => { tot += +v||0; n++; const [sid,i] = k.split(':'); const step = d && d.am && stepOf(d.am[+sid.slice(2)]); const ex = step && step.x && step.x[+i]; if (ex && v >= levelOf(ex).min) ok++; }); }); return {reps: tot, repN: n, repOk: ok}; })()
   };
 }
 function suggestions(a){
@@ -1180,7 +1210,7 @@ function lineChart(id, lgId, labels, series, opt={}){
 function basketEntries(){
   const out = [];
   Object.values(DB.logs).forEach(l => {
-    const di = (parse(l.fecha).getDay()+6)%7, d = DAYS[di]; if (!d || !d.am) return;
+    const di = (parse(l.fecha).getDay()+6)%7, d = dayDef(di, l.fecha); if (!d || !d.am) return;
     Object.entries(l.reps||{}).forEach(([k,v]) => { const [sid,i] = k.split(':'); if (!sid.startsWith('am')) return; const step = stepOf(d.am[+sid.slice(2)]||{}); const ex = step.x && step.x[+i]; if (!ex) return;
       out.push({fecha:l.fecha, semana:l.semana, n:ex.n, a:ex.a, v:+v, min:levelOf(ex).min, made:(l.made||{})[k]}); });
   });
@@ -1274,6 +1304,36 @@ const HABITS = [
   {id:'gracias',t:'Dar gracias a Dios',h:'06:00'},
   {id:'oracion',t:'Leer libro de oración',h:'06:05'},
   {id:'cama',t:'Tender cama',h:'06:05'},
+  {sport:'am',t:'Calentamiento y básquet',h:'06:20'},
+  {id:'desayunar',t:'Desayunar',h:'09:00'},
+  {id:'trabajo_am',t:'Trabajo',h:'10:00'},
+  {id:'ajedrez',t:'Ajedrez y Duolingo',h:'14:50'},
+  {id:'comida',t:'Comida',h:'15:00'},
+  {id:'trabajo_pm',t:'Trabajo',h:'16:00'},
+  {sport:'pm',t:'Ejercicio (rutina de pesas)',h:'19:00'},
+  {id:'merienda',t:'Merienda',h:'20:30'},
+  {id:'bano',t:'Baño',h:'21:00'},
+  {id:'baile',t:'Práctica de baile',h:'21:30'},
+  {id:'diario',t:'Diario',h:'21:50'},
+  {id:'meditar_pm',t:'Meditar',h:'21:50'},
+  {id:'dormir',t:'Dormir',h:'22:00'}
+];
+const HAB_SAT = [
+  {id:'levantarte',t:'Levantarte',h:'06:00'},
+  {sport:'sab',t:'Medidas en ayunas (antes de desayunar)',h:'06:05'},
+  {id:'desayunar',t:'Desayunar',h:'06:20'},
+  {id:'limpiar_cuarto',t:'Limpiar cuarto',h:'07:00'},
+  {id:'limpiar_perrito',t:'Limpiar lugar de Cookies',h:'08:00'},
+  {id:'meditar_pm',t:'Meditar · 10 min',h:'09:00'},
+  {id:'leer',t:'Leer · 50 min',h:'09:10'},
+  {sport:'pm',t:'Equilibrio y día de pierna',h:'10:00'}
+];
+/* Hasta el 23-dic-2026 regían estas listas: los días ya registrados se calculan con ellas */
+const OLD_HABITS = [
+  {id:'levantarte',t:'Levantarte',h:'06:00'},
+  {id:'gracias',t:'Dar gracias a Dios',h:'06:00'},
+  {id:'oracion',t:'Leer libro de oración',h:'06:05'},
+  {id:'cama',t:'Tender cama',h:'06:05'},
   {id:'meditar_am',t:'Meditar',h:'06:10'},
   {sport:'am',t:'Calentamiento y básquet',h:'06:20'},
   {id:'desayunar',t:'Desayunar',h:'09:00'},
@@ -1290,7 +1350,7 @@ const HABITS = [
   {id:'meditar_pm',t:'Meditar',h:'21:50'},
   {id:'dormir',t:'Dormir',h:'22:00'}
 ];
-const HAB_SAT = [
+const OLD_HAB_SAT = [
   {sport:'sab',t:'Medidas en ayunas',h:'07:00'},
   {id:'leer',t:'Leer',h:'07:15'},
   {id:'limpiar_cuarto',t:'Limpiar cuarto',h:'08:00'},
@@ -1299,9 +1359,9 @@ const HAB_SAT = [
 ];
 const HAB_SUN = [
   {id:'ayuno_dios',t:'Ayuno y acercamiento con Dios (hasta las 12)',h:'06:00'},
-  {id:'estudio',t:'Estudio (maestría)',h:'16:00'}
+  {id:'estudio',t:'Día de estudio (maestría)',h:'12:00'}
 ];
-const habitsFor = date => { const w = parse(date).getDay(); return w===6 ? HAB_SAT : w===0 ? HAB_SUN : HABITS; };
+const habitsFor = date => { const w = parse(date).getDay(), old = date < '2026-12-24'; return w===6 ? (old ? OLD_HAB_SAT : HAB_SAT) : w===0 ? HAB_SUN : (old ? OLD_HABITS : HABITS); };
 const tasksFor = date => habitsFor(date).filter(x=>x.id);
 const ALL_TASKS = (() => { const m = new Map();
   [[HABITS,''],[HAB_SAT,'sáb'],[HAB_SUN,'dom']].forEach(([L,tag]) => L.filter(x=>x.id).forEach(x => {
@@ -1690,7 +1750,7 @@ function renderMetricStats(){
   const cards = Object.entries(HMETRIC).filter(([id]) => ALL_TASKS.some(t=>t.id===id)).map(([id, m]) => {
     const tot = weeks.map(w => sumWeek(id, w)), max = Math.max(1, ...tot), cur = tot[7], prev = tot[6];
     const all = Object.values(DB.habits).reduce((a,h) => a + (+(h[metricKey(id)])||0), 0);
-    const name = ({meditar_am:'Meditar (mañana)', meditar_pm:'Meditar (noche)'})[id] || (ALL_TASKS.find(t=>t.id===id)||{}).t || id;
+    const name = ({meditar_am:'Meditar (mañana)', meditar_pm:'Meditar'})[id] || (ALL_TASKS.find(t=>t.id===id)||{}).t || id;
     const bars = tot.map((v,i) => `<rect x="${i*14}" y="${40 - v/max*38}" width="10" height="${Math.max(1, v/max*38)}" rx="2" fill="${i===7?'#1f9d55':'currentColor'}" opacity="${i===7?1:.35}"><title>Semana del ${fmt(weeks[i])}: ${v} ${m.u}</title></rect>`).join('');
     const diff = cur - prev, arrow = !prev && !cur ? '' : diff>0 ? `<span style="color:#1f9d55">▲ ${+diff.toFixed(1)}</span>` : diff<0 ? `<span style="color:#dc2626">▼ ${+(-diff).toFixed(1)}</span>` : '=';
     return `<div class="card rounded-xl p-3"><div class="font-bold text-sm">${esc(name)}</div><div class="jersey text-[28px] leading-tight">${+cur.toFixed(1)} <span class="text-sm mute" style="font-family:system-ui,-apple-system,sans-serif">${esc(m.u)} esta semana</span></div><div class="text-xs mute">vs semana pasada ${arrow} · total ${+all.toFixed(1)}</div><svg viewBox="0 0 110 42" class="w-full mt-2" style="height:42px;color:var(--mute)" role="img" aria-label="${esc(name)}: ${esc(m.u)} por semana, últimas 8 semanas">${bars}</svg></div>`;
@@ -1767,7 +1827,7 @@ $('nextW').addEventListener('click', () => { st.week = addDays(st.week,7); rende
 $('todayBtn').addEventListener('click', () => { st.week = monday(new Date()); st.day = (new Date().getDay()+6)%7; renderAll(); });
 addEventListener('hashchange', route);
 
-function exByKey(key){ const [sid, i] = key.split(':'); const d = DAYS[st.day]; const arr = sid.startsWith('am') ? d.am : d.pm; const step = stepOf(arr[+sid.slice(2)]); return {e: step.x[+i], step, sid}; }
+function exByKey(key){ const [sid, i] = key.split(':'); const d = dayDef(st.day, dateFor(st.day)); const arr = sid.startsWith('am') ? d.am : d.pm; const step = stepOf(arr[+sid.slice(2)]); return {e: step.x[+i], step, sid}; }
 function openRep(key){ const box = document.getElementById('box-'+key); if (!box) return; box.innerHTML = repBox(exByKey(key).e, key, true); const inp = document.getElementById('rep-'+key); inp?.focus(); inp?.select(); }
 function saveRep(key){
   const inp = document.getElementById('rep-'+key); if (!inp) return;
@@ -1776,7 +1836,7 @@ function saveRep(key){
   const patch = {reps};
   const mi = document.getElementById('made-'+key);
   if (mi) { const made = Object.assign({}, madeOf()); if (mi.value === '') delete made[key]; else made[key] = Math.min(v, Math.max(0, Math.round(+mi.value))); patch.made = made; }
-  const d = DAYS[st.day];
+  const d = dayDef(st.day, dateFor(st.day));
   { let ft = 0, ftm = 0, any = false; const mm = patch.made || madeOf(); d.am.forEach((x,si)=>{ (stepOf(x).x||[]).forEach((e,i)=>{ const k = 'am'+si+':'+i; if (e.a==='freethrow' && reps[k]!=null){ any = true; ft += +reps[k]; ftm += +(mm[k]||0); } }); }); if (any){ patch.libresT = ft; if (Object.keys(mm).length) patch.libresA = ftm; } }
   let ent = 0; d.am.forEach((x,si)=>{ (stepOf(x).x||[]).forEach((e,i)=>{ if (e.a==='layup'||e.a==='routelayup') ent += +(reps['am'+si+':'+i]||0); }); });
   if (ent > 0) { patch.entradas = ent; $('f_entradas').value = ent; }
@@ -1796,7 +1856,7 @@ $('dayList').addEventListener('click', e => {
   const rs = e.target.closest('[data-repsave]'); if (rs) { saveRep(rs.dataset.repsave); return; }
   if (e.target.closest('[data-barsave]')) { const v = num($('barraIn').value); upsertDay({pesoBarra:v}); $('barraMsg').textContent = v!=null ? 'Guardado ✓' : 'Borrado'; return; }
   const b = e.target.closest('[data-toggle]'); if (!b) return;
-  const id = b.dataset.toggle, d = DAYS[st.day];
+  const id = b.dataset.toggle, d = dayDef(st.day, dateFor(st.day));
   const set = new Set((logFor(st.day)?.hechos)||[]); set.has(id) ? set.delete(id) : set.add(id);
   const patch = {hechos:[...set]};
   if (d.am.every((_,i)=>set.has('am'+i))) patch.cancha = true;
