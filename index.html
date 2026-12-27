@@ -1386,7 +1386,11 @@ const HAB_SUN = [
   {id:'meditar_am',t:'Meditar',h:'06:10'},
   {id:'ayuno_dios',t:'Meditación y oración con Dios · 1 hora (en ayuno hasta las 12)',h:'06:25'},
   {id:'leer',t:'Leer · 50 min',h:'07:30'},
-  {id:'estudio',t:'Estudio (maestría)',h:'08:30'}
+  {id:'negocio',t:'Actividad del negocio · 1 hora',h:'09:00'},
+  {id:'cursos',t:'Curso de negocio y finanzas · 2 horas',h:'10:00'},
+  {id:'desayunar',t:'Romper el ayuno: desayunar',h:'12:00'},
+  {id:'mercado',t:'Ir al mercado y cocinar',h:'13:00'},
+  {id:'estudio',t:'Estudio de la maestría (hasta la noche)',h:'15:00'}
 ];
 const habitsFor = date => { const w = parse(date).getDay(), old = date < '2026-12-24'; return w===6 ? (old ? OLD_HAB_SAT : HAB_SAT) : w===0 ? HAB_SUN : (old ? OLD_HABITS : HABITS); };
 const tasksFor = date => habitsFor(date).filter(x=>x.id);
@@ -1540,6 +1544,10 @@ function habitSub(id, date){
     const n = pStudyNext(date);
     if (n && pDiffFrom(date, n.w.desde) <= 21) return `${n.p.emoji} Arranca el ${esc(pFmt(n.w.desde))}: <b>${esc(n.w.t)}</b>.`;
     return '';
+  }
+  if (id === 'negocio' || id === 'cursos'){
+    const bl = id === 'negocio' ? 'act' : 'curso', sched = pSchedule();
+    return pTasks().filter(x => x.t.bloque === bl && pPlanned(x, sched) === date).map(x => `${esc(x.p.emoji)} ${esc(x.t.t)}`).join('<br>');
   }
   if (id === 'leer'){
     const bs = pBooksOn(date, ['Mente','Matemáticas']);

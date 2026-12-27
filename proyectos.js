@@ -118,5 +118,44 @@ window.HANA_PROYECTOS = [
     {id: 'l-d2l', camino: 'IA (consulta)', t: 'Dive into Deep Learning', autor: 'Zhang y otros', desde: '2027-08-01', meta: '2027-12-31'},
     {id: 'l-sutton', camino: 'IA (consulta)', t: 'Reinforcement Learning: An Introduction (opcional)', autor: 'Sutton y Barto', desde: '2027-10-01', meta: '2027-12-31'}
   ]
+},
+{
+  id: 'negocio',
+  nombre: 'Negocio y finanzas',
+  emoji: '💼',
+  color: '#0f766e',
+  meta: 'Aprender contabilidad, finanzas e impuestos, y definir y lanzar mi negocio',
+  enlaces: [],
+  hitos: [
+    {f: '2026-12-27', t: 'Arranque: elegir el negocio'},
+    {f: '2027-01-31', t: 'Negocio definido y números hechos'},
+    {f: '2027-02-28', t: 'Plan de lanzamiento y plan de trabajo listos'}
+  ],
+  // bloque 'act' = domingo 9:00 a 10:00 · bloque 'curso' = domingo 10:00 a 12:00
+  tareas: [
+    {id: 'n-a01', bloque: 'act', fecha: '2026-12-27', t: 'Elegir mi negocio', nota: 'De tus 5 ideas: Landa.inc (desarrollo), Pie Feliz (tenis y ropa por pedido), Farmacia, Aniland (agencia de viajes) o Agencia Financiera Landa.'},
+    {id: 'n-c01', bloque: 'curso', fecha: '2026-12-27', t: 'Coursera · Contabilidad para no contadores, módulos 1 y 2'},
+    {id: 'n-a02', bloque: 'act', fecha: '2027-01-03', t: '¿Quién es mi cliente? ¿Qué problema resuelvo? ¿Qué vendo exactamente? ¿Por qué alguien me compraría a mí?', nota: 'Escribe tus respuestas en las notas 📝 de esta tarea.'},
+    {id: 'n-c02', bloque: 'curso', fecha: '2027-01-03', t: 'Coursera · Contabilidad para no contadores, módulos 3, 4 y 5'},
+    {id: 'n-a03', bloque: 'act', fecha: '2027-01-10', t: '¿Quiénes son mis competidores? ¿Cómo consigo mis primeros 10 clientes? ¿Cuánto cobraré? ¿Gastos fijos?'},
+    {id: 'n-c03', bloque: 'curso', fecha: '2027-01-10', t: 'Coursera · Contabilidad para no contadores, módulos 6 a 9'},
+    {id: 'n-a04', bloque: 'act', fecha: '2027-01-17', t: '¿Cuánto tiempo voy a invertir? ¿Cuántas personas necesito? ¿Qué necesito legalmente para operar? ¿Quiero hacer esto por 30 años?'},
+    {id: 'n-c04', bloque: 'curso', fecha: '2027-01-17', t: 'Platzi · Curso para comenzar tu camino emprendedor'},
+    {id: 'n-a05', bloque: 'act', fecha: '2027-01-24', t: 'Números: inversión y precios de productos, proveedores y precios, precios de venta'},
+    {id: 'n-c05', bloque: 'curso', fecha: '2027-01-24', t: 'Platzi · Curso de contabilidad con Siigo'},
+    {id: 'n-a06', bloque: 'act', fecha: '2027-01-31', t: 'Números: costos, margen de utilidad y punto de equilibrio'},
+    {id: 'n-c06', bloque: 'curso', fecha: '2027-01-31', t: 'Platzi · Curso de educación financiera y finanzas'},
+    {id: 'n-a07', bloque: 'act', fecha: '2027-02-07', t: '¿Cómo va a funcionar el negocio? Procesos del negocio y requerimientos de software'},
+    {id: 'n-c07', bloque: 'curso', fecha: '2027-02-07', t: 'Platzi · Curso de impuestos para el SAT'},
+    {id: 'n-a08', bloque: 'act', fecha: '2027-02-14', t: 'Documentar todo el negocio en la Mac (no en papel)'},
+    {id: 'n-c08', bloque: 'curso', fecha: '2027-02-14', t: 'GBM · Curso de trading'},
+    {id: 'n-a09', bloque: 'act', fecha: '2027-02-21', t: 'Plan de lanzamiento: ¿qué necesito para comenzar a vender?'},
+    {id: 'n-c09', bloque: 'curso', fecha: '2027-02-21', t: 'Ponerte al día con los cursos pendientes', si: 'Sólo si te quedó algún curso pendiente'},
+    {id: 'n-a10', bloque: 'act', fecha: '2027-02-28', t: 'APLICATIVO: plan de trabajo', nota: 'En tu libreta (25-oct) venía después del plan de lanzamiento; lo más probable es que sea el aplicativo del negocio, ligado a "procesos y requerimientos de software" (11-oct). Defínelo aquí.'},
+    {id: 'n-c10', bloque: 'curso', fecha: '2027-02-28', t: 'Ponerte al día con los cursos pendientes', si: 'Sólo si te quedó algún curso pendiente'},
+    {id: 'n-a11', bloque: 'act', fecha: '2027-03-07', t: 'Decidir si hago el módulo de Finanzas en HANA', nota: 'Con lo que aprendiste en los cursos y lo que llevas registrado en tu hoja de inversiones: ¿la hoja ya se te queda corta? ¿Qué quieres medir (rendimiento, meta de la casa, ingresos del negocio)?'}
+  ],
+  estudio: [],
+  lecturas: []
 }
 ];
