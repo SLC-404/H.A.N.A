@@ -1390,7 +1390,12 @@ const HAB_SUN = [
   {id:'cursos',t:'Curso de negocio y finanzas · 2 horas',h:'10:00'},
   {id:'desayunar',t:'Romper el ayuno: desayunar',h:'12:00'},
   {id:'mercado',t:'Ir al mercado y cocinar',h:'13:00'},
-  {id:'estudio',t:'Estudio de la maestría (hasta la noche)',h:'15:00'}
+  {id:'comida',t:'Comida',h:'15:00'},
+  {id:'ingles',t:'Inglés · 1 hora',h:'16:00'},
+  {id:'estudio',t:'Estudio de la maestría · 3 horas',h:'17:00'},
+  {id:'merienda',t:'Merienda',h:'20:00'},
+  {id:'bano',t:'Baño',h:'21:00'},
+  {id:'dormir',t:'Dormir',h:'22:00'}
 ];
 const habitsFor = date => { const w = parse(date).getDay(), old = date < '2026-12-24'; return w===6 ? (old ? OLD_HAB_SAT : HAB_SAT) : w===0 ? HAB_SUN : (old ? OLD_HABITS : HABITS); };
 const tasksFor = date => habitsFor(date).filter(x=>x.id);
@@ -1675,7 +1680,7 @@ $('pForm').addEventListener('submit', e => {
 /* ========== Estilo Fabulous: números por hábito, rituales, notas ========== */
 const HMETRIC = {
   leer:{u:'páginas', step:1}, meditar_am:{u:'min', step:1}, meditar_pm:{u:'min', step:1},
-  estudio:{u:'horas', step:0.5}, ajedrez:{u:'min', step:5}, baile:{u:'min', step:5}
+  estudio:{u:'horas', step:0.5}, ingles:{u:'min', step:5}, ajedrez:{u:'min', step:5}, baile:{u:'min', step:5}
 };
 const metricKey = id => id + '#v';
 function metricInput(id, date, cls){
